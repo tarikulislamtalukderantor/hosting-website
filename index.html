@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SyplexCloud – Game Server, Discord Bot, VPS & Domain Hosting</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#f6f7fb;--surf:#fff;--ink:#0f1730;--mute:#5d667f;--line:#e4e7f0;--o:#ff6a3d;--o2:#e8552a;--navy:#0b1226;--navy2:#16214a;--ok:#22c55e;--sh:0 10px 30px rgba(15,23,48,.08);--f:"Plus Jakarta Sans",system-ui,sans-serif;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1020;--surf:#131a32;--ink:#eef0f8;--mute:#9aa3c0;--line:#252e50;--sh:0 10px 30px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1020;--surf:#131a32;--ink:#eef0f8;--mute:#9aa3c0;--line:#252e50;--sh:0 10px 30px rgba(0,0,0,.35);color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(80px + env(safe-area-inset-top,0px));height:100%}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--o);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+
+.top{background:var(--navy);color:#cfd5ee;font-size:14px;text-align:center;padding:8px 14px}
+.top a{color:var(--o);font-weight:700}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in srgb,var(--surf) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.brand svg{width:36px;height:36px}
+.brand b{color:var(--o)}
+.links{display:flex;gap:4px}
+.links a{padding:8px 14px;font-weight:600;color:var(--mute);border-radius:8px;transition:background .2s,color .2s}
+.links a:hover{background:var(--bg);color:var(--ink)}
+.btn{display:inline-block;font:700 15px var(--f);padding:13px 24px;border-radius:10px;border:0;background:var(--o);color:#fff;cursor:pointer;text-align:center;transition:transform .2s,box-shadow .2s,background .2s;box-shadow:0 6px 16px rgba(255,106,61,.3)}
+.btn:hover{transform:translateY(-2px);background:var(--o2);box-shadow:0 10px 22px rgba(255,106,61,.4)}
+.btn.sm{padding:10px 18px;font-size:14px}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+.btn.line{background:transparent;color:var(--o);box-shadow:inset 0 0 0 2px var(--o)}
+.btn.line:hover{background:var(--o);color:#fff}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(900px 500px at 85% 10%,rgba(255,106,61,.25),transparent 60%),linear-gradient(135deg,var(--navy),var(--navy2));padding:84px 0 96px}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:26px 26px;animation:drift 20s linear infinite}
+@keyframes drift{to{background-position:260px 260px}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:46px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);padding:6px 14px;border-radius:99px;font-size:14px;font-weight:600;margin-bottom:20px}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.7)}100%{box-shadow:0 0 0 10px rgba(34,197,94,0)}}
+h1{font-size:clamp(34px,5.2vw,58px);line-height:1.08;letter-spacing:-.03em;margin:0 0 18px;font-weight:800}
+h1 em{font-style:normal;color:var(--o)}
+.hero p{color:#c3cae6;font-size:18px;max-width:50ch;margin:0 0 30px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.dash{background:var(--surf);color:var(--ink);border-radius:18px;padding:22px;box-shadow:0 30px 60px rgba(0,0,0,.4);animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.dh b{display:flex;align-items:center;gap:8px}
+.dh .st{font-size:12px;font-weight:700;color:var(--ok);background:rgba(34,197,94,.12);padding:4px 10px;border-radius:99px}
+.row{margin:14px 0}
+.row div{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-bottom:6px;font-weight:600}
+.bar{height:8px;background:var(--bg);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--o),#ffa07a);transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.mini span{background:var(--bg);border-radius:10px;padding:10px;text-align:center;font-size:13px;color:var(--mute);font-weight:600}
+.mini b{display:block;color:var(--ink);font-size:17px}
+
+/* features */
+.feat{margin-top:-46px;position:relative;z-index:2}
+.fg{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.f{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--sh);transition:transform .25s}
+.f:hover{transform:translateY(-6px)}
+.ic{width:46px;height:46px;border-radius:12px;background:rgba(255,106,61,.12);display:grid;place-items:center;margin-bottom:12px}
+.ic svg{width:24px;height:24px;stroke:var(--o);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.f h3{margin:0 0 4px;font-size:17px}.f p{margin:0;color:var(--mute);font-size:14.5px}
+
+/* sections */
+section{padding:96px 0 0}
+.rv{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+.head{text-align:center;max-width:640px;margin:0 auto 34px}
+.head h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.02em;margin:0 0 10px;line-height:1.15}
+.head p{color:var(--mute);margin:0}
+.tabs{display:flex;justify-content:center;margin-bottom:34px}
+.tb{position:relative;display:inline-flex;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:5px}
+.tb button{position:relative;z-index:1;font:700 15px var(--f);padding:11px 30px;background:none;border:0;color:var(--mute);cursor:pointer;transition:color .25s}
+.tb button[aria-selected="true"]{color:#fff}
+.pill{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);background:var(--o);border-radius:8px;transition:transform .35s cubic-bezier(.3,1.2,.5,1)}
+.tb.b .pill{transform:translateX(100%)}
+.plans{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:24px}
+.plan{position:relative;background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--sh);transition:transform .25s,border-color .25s,box-shadow .25s;animation:up .55s both}
+@keyframes up{from{opacity:0;transform:translateY(26px)}}
+.plan:hover{transform:translateY(-8px);border-color:var(--o);box-shadow:0 18px 40px rgba(255,106,61,.18)}
+.plan.pop{border:2px solid var(--o)}
+.pt{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--o);color:#fff;font-size:12px;font-weight:800;padding:4px 14px;border-radius:99px}
+.plan h3{margin:0 0 6px;font-size:19px}
+.price{font-size:42px;font-weight:800;letter-spacing:-.03em;margin:6px 0 18px}
+.price small{font-size:15px;font-weight:600;color:var(--mute)}
+.plan ul{list-style:none;margin:0 0 24px;padding:0}
+.plan li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-weight:500}
+.plan li svg{flex:none;width:18px;height:18px;stroke:var(--ok);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.plan li b{margin-left:auto;font-weight:700}
+.plan .btn{display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.box{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:32px;box-shadow:var(--sh)}
+.box h3{margin:0 0 12px;font-size:22px}
+.box p{color:var(--mute);margin:0 0 22px}
+.box ul{list-style:none;margin:0 0 24px;padding:0}
+.box li{display:flex;gap:10px;padding:6px 0;font-weight:500}
+.box li svg{flex:none;width:20px;height:20px;stroke:var(--ok);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;margin-top:3px}
+.dom{display:flex;gap:10px;margin-bottom:14px}
+.dom input{flex:1;min-width:0;font:500 17px var(--f);padding:14px 18px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.dom input:focus{outline:0;border-color:var(--o);box-shadow:0 0 0 4px rgba(255,106,61,.15)}
+.msg{min-height:26px;color:var(--mute);margin:0 0 14px}
+.exts{display:flex;gap:10px;flex-wrap:wrap}
+.exts span{font-weight:700;padding:8px 16px;border-radius:99px;background:rgba(255,106,61,.1);color:var(--o);transition:transform .2s}
+.exts span:hover{transform:translateY(-3px) scale(1.05)}
+.js{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:760px;margin:0 auto 44px}
+.js div{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:22px 10px;text-align:center;box-shadow:var(--sh);transition:transform .25s}
+.js div:hover{transform:translateY(-5px)}
+.js b{display:block;font-size:clamp(26px,5vw,38px);font-weight:800;color:var(--o);letter-spacing:-.02em}
+.js span{color:var(--mute);font-size:14.5px;font-weight:600}
+.tl{position:relative;max-width:760px;margin:0 auto;padding-left:40px}
+.tl::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:3px;border-radius:3px;background:linear-gradient(var(--o),#ffb199,var(--line))}
+.ji{position:relative;background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:20px;box-shadow:var(--sh);transition:transform .25s,border-color .25s}
+.ji:hover{transform:translateX(6px);border-color:var(--o)}
+.ji::before{content:"";position:absolute;left:-38px;top:24px;width:18px;height:18px;border-radius:50%;background:var(--o);border:4px solid var(--bg);box-shadow:0 0 0 2px var(--o)}
+.ji.now::before{animation:pulse 1.6s infinite}
+.jd{font-size:13px;font-weight:800;color:var(--o);letter-spacing:.04em}
+.ji h3{margin:4px 0 4px;font-size:19px}
+.ji p{margin:0;color:var(--mute)}
+.jt{display:inline-block;margin-top:10px;padding:3px 12px;border-radius:99px;background:rgba(255,106,61,.12);color:var(--o);font-size:12.5px;font-weight:700}
+@media (hover:hover) and (pointer:fine){
+html.cx,html.cx *{cursor:none!important}
+html.cx input{cursor:text!important}
+#cd,#cr{position:fixed;left:0;top:0;pointer-events:none;z-index:999;will-change:transform;opacity:0;transition:opacity .25s}
+html.cx.on #cd,html.cx.on #cr{opacity:1}
+#cd{width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--o);box-shadow:0 0 12px rgba(255,106,61,.8)}
+#cr{width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:2px solid var(--o);transition:width .25s,height .25s,margin .25s,background .25s,border-color .25s,opacity .25s}
+#cr::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px dashed rgba(255,106,61,.45);animation:cspin 6s linear infinite}
+@keyframes cspin{to{transform:rotate(360deg)}}
+#cr.h{width:68px;height:68px;margin:-34px 0 0 -34px;background:rgba(255,106,61,.14)}
+#cr.d{width:26px;height:26px;margin:-13px 0 0 -13px;background:rgba(255,106,61,.3)}
+#cr.t{width:4px;height:30px;margin:-15px 0 0 -2px;border-radius:2px;background:var(--o)}
+#cr.t::after{display:none}
+.tr{position:fixed;left:0;top:0;width:7px;height:7px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--o);pointer-events:none;z-index:998}
+.rp{position:fixed;left:0;top:0;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:2px solid var(--o);pointer-events:none;z-index:998}
+}
+.band{margin-top:96px;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:60px 0;text-align:center}
+.band h2{margin:0 0 10px;font-size:clamp(26px,4vw,36px);letter-spacing:-.02em}
+.band p{color:#c3cae6;margin:0 0 24px}
+footer{background:var(--navy);color:#9aa3c0;font-size:15px;margin-top:0}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;padding:56px 0 40px;text-align:left}
+footer .brand{color:#fff;margin-bottom:14px}
+.fd{margin:0;max-width:34ch;line-height:1.7}
+.fcol h4{margin:0 0 14px;color:#fff;font-size:15px;font-weight:700}
+.fcol a,.fcol span{display:block;padding:5px 0;color:#9aa3c0;transition:color .2s,transform .2s}
+.fcol a:hover{color:var(--o);transform:translateX(4px)}
+.fcol .soc{display:flex;gap:10px;margin-top:20px}
+.fcol .soc a{width:42px;height:42px;padding:0;border-radius:11px;background:rgba(255,255,255,.08);display:grid;place-items:center;color:#cfd5ee;transition:background .25s,color .25s,transform .25s}
+.fcol .soc a:hover{background:var(--o);color:#fff;transform:translateY(-4px)}
+.soc svg{width:20px;height:20px}
+.fbot{border-top:1px solid rgba(255,255,255,.1);padding:20px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+@media (max-width:900px){.fgrid{grid-template-columns:1fr 1fr;padding-top:44px}}
+@media (max-width:520px){.fgrid{grid-template-columns:1fr}.fbot{flex-direction:column}}
+
+@media (max-width:900px){.hero .wrap,.two{grid-template-columns:1fr}.fg{grid-template-columns:1fr 1fr}.links{display:none}.hero{padding-top:56px}}
+@media (max-width:520px){.fg{grid-template-columns:1fr}.dom{flex-direction:column}nav .btn.sm{padding:9px 11px;font-size:13px}.brand{font-size:17px}.brand svg{width:30px;height:30px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* loader */
+#ld{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;padding:24px;text-align:center;background:radial-gradient(600px 380px at 50% 38%,rgba(255,106,61,.16),transparent 70%),var(--bg);transition:opacity .55s ease,visibility .55s,transform .55s}
+#ld.done{opacity:0;visibility:hidden;transform:scale(1.03)}
+#ld::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:radial-gradient(circle at 50% 45%,#000,transparent 65%);mask-image:radial-gradient(circle at 50% 45%,#000,transparent 65%);opacity:.8}
+.ld-logo{position:relative;width:104px;height:104px;display:grid;place-items:center}
+.ld-logo svg{width:56px;height:56px;animation:ldp 1.6s ease-in-out infinite}
+.ld-logo i{position:absolute;inset:0;border-radius:50%;border:2px solid transparent;border-top-color:var(--o);border-right-color:rgba(255,106,61,.35);animation:lds 1.2s linear infinite}
+.ld-logo i.b{inset:12px;border-top-color:transparent;border-bottom-color:rgba(255,106,61,.5);border-left-color:rgba(255,106,61,.2);animation-duration:2s;animation-direction:reverse}
+@keyframes lds{to{transform:rotate(360deg)}}
+@keyframes ldp{50%{transform:scale(1.08)}}
+#ld .nm{position:relative;font-weight:800;font-size:26px;letter-spacing:-.02em}
+#ld .nm b{color:var(--o)}
+#ld .sub{position:relative;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--mute);min-height:22px}
+#ld .sub svg{width:15px;height:15px;stroke:var(--ok);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#ld .tr2{position:relative;width:200px;height:5px;border-radius:9px;background:var(--line);overflow:hidden}
+#ld .tr2 i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--o),#ffb199);transition:width .2s linear}
+#ld .chips{position:relative;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+#ld .chips span{font-size:12px;font-weight:700;padding:5px 12px;border-radius:99px;background:var(--surf);border:1px solid var(--line);color:var(--mute);opacity:0;transform:translateY(8px);animation:ldc .5s forwards}
+#ld .chips span:nth-child(1){animation-delay:.25s}#ld .chips span:nth-child(2){animation-delay:.5s}#ld .chips span:nth-child(3){animation-delay:.75s}
+@keyframes ldc{to{opacity:1;transform:none}}
+body.ld-lock{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.ld-logo svg,.ld-logo i{animation:none}}
+</style>
+</head>
+<body class="ld-lock">
+<div id="ld" role="status" aria-label="Loading">
+ <div class="ld-logo"><i></i><i class="b"></i><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#logo"/></svg></div>
+ <div class="nm">Syplex<b>Cloud</b></div>
+ <div class="sub"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="ldTxt">Connecting securely...</span></div>
+ <div class="tr2"><i id="ldFill"></i></div>
+ <div class="chips"><span>SSL Secured</span><span>99.9% Uptime</span><span>24/7 Support</span></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="logo" viewBox="0 0 100 100">
+  <path d="M46 20C30 22 22 38 34 48C42 55 58 52 62 62C66 74 48 82 30 80L30 88L62 88C86 84 88 56 66 48C54 44 44 44 44 36C44 28 52 24 62 24Z" fill="#9a9a9a"/>
+  <path d="M40 18C22 24 14 44 28 54C38 62 54 62 54 72C54 80 40 82 26 78L26 90L56 90C78 86 80 62 60 54C50 50 38 50 38 42C38 34 44 28 52 26Z" fill="#ff6a3d" transform="translate(-6 -2) scale(.95)"/>
+ </symbol>
+ <symbol id="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+</svg>
+
+<div class="top">Minecraft servers from $0.61/month. <a href="#minecraft">See plans</a></div>
+<nav><div class="wrap">
+ <a class="brand" href="#top"><svg><use href="#logo"/></svg><span>Syplex<b>Cloud</b></span></a>
+ <div class="links"><a href="#minecraft">Minecraft</a><a href="#bot">Discord Bot</a><a href="#vps">VPS</a><a href="#domain">Domain</a><a href="#journey">Journey</a></div>
+ <div style="display:flex;gap:8px"><a class="btn sm line" href="https://panel.syplexcloud.top" target="_blank" rel="noopener">Game panel</a><a class="btn sm" href="https://billing.syplexcloud.top/" target="_blank" rel="noopener">Client area</a></div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+ <div>
+  <div class="badge"><i></i>All systems operational</div>
+  <h1>Reliable hosting for <em>games, bots</em> and websites</h1>
+  <p>Minecraft servers, Discord bot hosting, VPS and domains on NVMe storage with a 1 Gbit/s connection. Choose India or BDIX for the best ping.</p>
+  <div class="cta">
+   <a class="btn" href="#minecraft">View plans</a>
+   <a class="btn ghost" href="https://panel.syplexcloud.top" target="_blank" rel="noopener">Game panel</a>
+   <a class="btn ghost" href="https://billing.syplexcloud.top/" target="_blank" rel="noopener">Billing panel</a>
+  </div>
+ </div>
+ <div class="dash" aria-hidden="true">
+  <div class="dh"><b><svg width="26" height="26"><use href="#logo"/></svg>node_1</b><span class="st">ONLINE</span></div>
+  <div class="row"><div><span>CPU</span><span data-v="38">0%</span></div><div class="bar"><i data-w="38"></i></div></div>
+  <div class="row"><div><span>Memory</span><span data-v="62">0%</span></div><div class="bar"><i data-w="62"></i></div></div>
+  <div class="row"><div><span>Disk</span><span data-v="24">0%</span></div><div class="bar"><i data-w="24"></i></div></div>
+  <div class="mini"><span><b>NVMe</b>Storage</span><span><b>1 Gbit/s</b>Network</span><span><b>Singapore</b>Locations</span></div>
+ </div>
+</div></header>
+
+<div class="wrap feat"><div class="fg rv">
+ <div class="f"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>NVMe SSD storage</h3><p>Fast loading worlds, bots and sites.</p></div>
+ <div class="f"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg></div><h3>1 Gbit/s network</h3><p>High speed connection on every plan.</p></div>
+ <div class="f"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></div><h3>India and BDIX</h3><p>Pick the location closest to your players.</p></div>
+ <div class="f"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg></div><h3>Simple billing</h3><p>Order and manage everything in one panel.</p></div>
+</div></div>
+
+<main class="wrap">
+ <section id="minecraft">
+  <div class="head rv"><h2>Minecraft server hosting</h2><p>Choose your location and pick a plan. Every plan includes NVMe storage and a 1 Gbit/s connection. Already have a server? <a href="https://panel.syplexcloud.top" target="_blank" rel="noopener" style="color:var(--o);font-weight:700">Manage it in the game panel</a>.</p></div>
+  <div class="tabs rv"><div class="tb" id="tb" role="tablist"><span class="pill"></span>
+   <button role="tab" aria-selected="true" data-r="india">India</button>
+   <button role="tab" aria-selected="false" data-r="bdix">BDIX</button></div></div>
+  <div class="plans" id="mc"></div>
+ </section>
+
+ <section id="bot">
+  <div class="head rv"><h2>Discord bot hosting</h2><p>Keep your bot online all day at a low price.</p></div>
+  <div class="plans" id="dbot"></div>
+ </section>
+
+ <section id="vps">
+  <div class="head rv"><h2>VPS hosting</h2><p>Full root access for websites, game servers and anything else you run.</p></div>
+  <div class="two rv">
+   <div class="box"><h3>Full control</h3>
+    <ul><li><svg><use href="#ck"/></svg>Ubuntu and other Linux images</li><li><svg><use href="#ck"/></svg>NVMe SSD storage</li><li><svg><use href="#ck"/></svg>1 Gbit/s connection</li></ul>
+    <a class="btn" href="https://billing.syplexcloud.top/" target="_blank" rel="noopener">View VPS plans</a></div>
+   <div class="box"><h3>Not sure what size you need?</h3><p>Tell us what you plan to run and we will suggest a plan that fits.</p>
+    <a class="btn line" href="https://billing.syplexcloud.top/" target="_blank" rel="noopener">Contact us</a></div>
+  </div>
+ </section>
+
+ <section id="domain">
+  <div class="head rv"><h2>Find your domain</h2><p>Give your server or website its own address.</p></div>
+  <div class="box rv">
+   <form class="dom" onsubmit="return false" aria-label="Domain search">
+    <input id="dq" type="text" placeholder="Search a name, for example mycraft" aria-label="Domain name" autocomplete="off">
+    <button class="btn" id="dgo" type="button">Search</button>
+   </form>
+   <p class="msg" id="dmsg" aria-live="polite"></p>
+   <div class="exts"><span>.com</span><span>.net</span><span>.xyz</span><span>.top</span><span>.online</span><span>.com.bd</span></div>
+  </div>
+ </section>
+<section id="journey">
+  <div class="head rv"><h2>Our journey</h2><p>From a plan on paper to 100+ servers delivered. The story of BDZ CLOUD becoming SyplexCloud.</p></div>
+  <div class="js rv">
+   <div><b data-jn="6">0</b><span>Months completed</span></div>
+   <div><b data-jn="100" data-s="+">0</b><span>Servers provided</span></div>
+   <div><b data-jn="15" data-s="+">0</b><span>Servers live</span></div>
+  </div>
+  <div class="tl">
+   <div class="ji rv"><div class="jd">1 MAY 2026</div><h3>Planning begins</h3><p>The idea was born. We planned our hosting services, pricing and infrastructure.</p><span class="jt">Planning</span></div>
+   <div class="ji rv"><div class="jd">10 MAY 2026</div><h3>Launch as BDZ CLOUD</h3><p>We officially started and opened our doors to the first customers under the name BDZ CLOUD.</p><span class="jt">Launch</span></div>
+   <div class="ji rv"><div class="jd">AFTER 2+ MONTHS</div><h3>Many sales and a new name</h3><p>Strong sales showed us the demand. We rebranded from BDZ CLOUD to <b>SyplexCloud</b> with a fresh identity.</p><span class="jt">Rebrand</span></div>
+   <div class="ji rv"><div class="jd">GROWTH</div><h3>100+ servers provided</h3><p>Customers trusted us, and we delivered more than 100 servers.</p><span class="jt">Milestone</span></div>
+   <div class="ji rv now"><div class="jd">TODAY, 6 MONTHS</div><h3>15+ servers live</h3><p>Six months complete, with over 15 servers running live. We are just getting started.</p><span class="jt">Now</span></div>
+  </div>
+ </section>
+</main>
+
+<div class="band"><div class="wrap rv"><h2>Ready to get started?</h2><p>Create your account and order in a few clicks.</p>
+ <div class="cta" style="justify-content:center"><a class="btn" href="https://billing.syplexcloud.top/" target="_blank" rel="noopener">Go to billing panel</a><a class="btn ghost" href="https://panel.syplexcloud.top" target="_blank" rel="noopener">Open game panel</a></div></div></div>
+<footer><div class="wrap"><div class="fgrid">
+ <div class="fcol"><div class="brand"><svg width="30" height="30"><use href="#logo"/></svg><span>Syplex<b>Cloud</b></span></div>
+  <p class="fd">Reliable hosting for Minecraft servers, Discord bots, VPS and domains.</p><div class="soc"><a href="https://www.facebook.com/profile.php?id=61593210656381" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://discord.gg/Hkqs3Uzdss" target="_blank" rel="noopener" aria-label="Discord"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.211.375-.445.865-.608 1.249a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.249.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .079.009c.12.099.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></a><a href="https://www.instagram.com/syplexcloud/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></div></div>
+ <div class="fcol"><h4>Services</h4><a href="#minecraft">Minecraft servers</a><a href="#bot">Discord bot hosting</a><a href="#vps">VPS</a><a href="#domain">Domains</a></div>
+ <div class="fcol"><h4>Company</h4><a href="#journey">Our journey</a><a href="https://panel.syplexcloud.top" target="_blank" rel="noopener">Game panel</a><a href="https://billing.syplexcloud.top/" target="_blank" rel="noopener">Client area</a></div>
+ <div class="fcol"><h4>Locations</h4><span>India (Intel)</span><span>BDIX (Ryzen)</span><span>1 Gbit/s network</span></div>
+</div>
+<div class="fbot"><span>&copy; 2026 SyplexCloud. All rights reserved.</span><span>NVMe SSD hosting</span></div></div></footer>
+
+<script>
+var BILL="https://billing.syplexcloud.top/",CK='<svg><use href="#ck"/></svg>';
+var MC={
+ india:{cpu:"Intel",p:[["Plan One","0.61","1GB","5GB"],["Plan Two","1.16","2GB","5GB"],["Plan Three","2.41","4GB","10GB"],["Plan Four","3.57","6GB","15GB"],["Plan Five","4.90","8GB","20GB"],["Plan Six","7.37","12GB","25GB"]]},
+ bdix:{cpu:"Ryzen",p:[["Plan One","1.71","2GB","5GB"],["Plan Two","3.42","4GB","10GB"],["Plan Three","5.13","6GB","15GB"],["Plan Four","10.27","12GB","20GB"],["Plan Five","13.69","16GB","25GB"],["Plan Six","20.54","24GB","35GB"]]}
+};
+var BOT=[["Plan One","0.23","512MB","5GB","50%"],["Plan Two","0.54","1GB","5GB","50%"],["Plan Three","1.40","2GB","10GB","100%"]];
+function plan(i,n,pr,rows,pop){
+ return '<article class="plan'+(pop?' pop':'')+'" style="animation-delay:'+(i*70)+'ms">'+(pop?'<span class="pt">Most popular</span>':'')+'<h3>'+n+'</h3><div class="price">$'+pr+' <small>/ month</small></div><ul>'+rows.map(function(r){return '<li>'+CK+r[0]+'<b>'+r[1]+'</b></li>'}).join('')+'</ul><a class="btn'+(pop?'':' line')+'" href="'+BILL+'" target="_blank" rel="noopener">Order now</a></article>';
+}
+function renderMC(r){var d=MC[r];document.getElementById("mc").innerHTML=d.p.map(function(p,i){return plan(i,p[0],p[1],[["RAM",p[2]+" DDR4"],["Storage",p[3]+" NVMe SSD"],["CPU",d.cpu],["Network","1 Gbit/s"]],i==2)}).join("")}
+renderMC("india");
+document.getElementById("dbot").innerHTML=BOT.map(function(p,i){return plan(i,p[0],p[1],[["RAM",p[2]+" DDR4"],["Storage",p[3]+" NVMe SSD"],["CPU",p[4]],["Network","1 Gbit/s"]],i==1)}).join("");
+var tb=document.getElementById("tb");
+tb.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){
+ tb.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-selected",x===b?"true":"false")});
+ tb.classList.toggle("b",b.dataset.r==="bdix");renderMC(b.dataset.r)})});
+
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
+
+// dashboard bars
+setTimeout(function(){document.querySelectorAll(".bar i").forEach(function(b){b.style.width=b.dataset.w+"%"});
+ document.querySelectorAll("[data-v]").forEach(function(el){var n=+el.dataset.v,st=null;
+  (function f(ts){st=st||ts;var p=Math.min((ts-st)/1600,1);el.textContent=Math.round(n*p)+"%";if(p<1)requestAnimationFrame(f)})(performance.now())})},400);
+setInterval(function(){document.querySelectorAll(".bar i").forEach(function(b,i){var base=+b.dataset.w,v=Math.max(8,Math.min(95,base+Math.round((Math.random()-.5)*14)));b.style.width=v+"%";var t=document.querySelectorAll("[data-v]")[i];if(t)t.textContent=v+"%"})},3200);
+
+if(matchMedia("(hover:hover) and (pointer:fine)").matches){
+ var de=document.documentElement,cd=document.createElement("div"),cr=document.createElement("div");
+ cd.id="cd";cr.id="cr";document.body.append(cd,cr);de.classList.add("cx");
+ var calm=matchMedia("(prefers-reduced-motion:reduce)").matches,mx=0,my=0,rx=0,ry=0,lt=0,seen=false;
+ addEventListener("mousemove",function(e){mx=e.clientX;my=e.clientY;
+  if(!seen){seen=true;rx=mx;ry=my;de.classList.add("on")}
+  cd.style.transform="translate("+mx+"px,"+my+"px)";
+  var n=Date.now();if(!calm&&n-lt>35){lt=n;var t=document.createElement("div");t.className="tr";document.body.appendChild(t);
+   t.animate([{transform:"translate("+mx+"px,"+my+"px) scale(1)",opacity:.7},{transform:"translate("+mx+"px,"+my+"px) scale(0)",opacity:0}],{duration:650,easing:"ease-out"}).onfinish=function(){t.remove()}}});
+ (function f(){rx+=(mx-rx)*.15;ry+=(my-ry)*.15;cr.style.transform="translate("+rx+"px,"+ry+"px)";requestAnimationFrame(f)})();
+ document.addEventListener("mouseover",function(e){var t=e.target;cr.classList.toggle("t",!!t.closest("input"));cr.classList.toggle("h",!!t.closest("a,button,.plan,.f,.ji")&&!t.closest("input"))});
+ document.addEventListener("mouseleave",function(){de.classList.remove("on")});
+ document.addEventListener("mouseenter",function(){de.classList.add("on")});
+ addEventListener("mousedown",function(e){cr.classList.add("d");if(calm)return;var r=document.createElement("div");r.className="rp";document.body.appendChild(r);
+  r.animate([{transform:"translate("+e.clientX+"px,"+e.clientY+"px) scale(1)",opacity:.9},{transform:"translate("+e.clientX+"px,"+e.clientY+"px) scale(4)",opacity:0}],{duration:600,easing:"ease-out"}).onfinish=function(){r.remove()}});
+ addEventListener("mouseup",function(){cr.classList.remove("d")});
+}
+function go(){
+ var v=document.getElementById("dq").value.trim().toLowerCase().replace(/[^a-z0-9-]/g,""),m=document.getElementById("dmsg");
+ if(!v){m.textContent="Type a name first, for example: mycraft";return}
+ m.innerHTML='Want <b style="color:var(--o)">'+v+'</b>? <a href="'+BILL+'" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--o)">Check it on the billing panel</a>.';
+}
+document.getElementById("dgo").addEventListener("click",go);
+var jio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;jio.unobserve(e.target);e.target.querySelectorAll("[data-jn]").forEach(function(el){var n=+el.dataset.jn,s=el.dataset.s||"",st=null;(function f(ts){st=st||ts;var p=Math.min((ts-st)/1500,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)))+(p>=1?s:"");if(p<1)requestAnimationFrame(f)})(performance.now())})})},{threshold:.4});
+document.querySelectorAll(".js").forEach(function(el){jio.observe(el)});
+document.getElementById("dq").addEventListener("keydown",function(e){if(e.key==="Enter")go()});
+
+(function(){var el=document.getElementById("ld"),f=document.getElementById("ldFill"),tx=document.getElementById("ldTxt");if(!el)return;
+var t0=performance.now(),T=1900,fin=false,msgs=["Connecting securely...","Preparing your servers...","Almost ready..."],mi=0;
+function end(){if(fin)return;fin=true;f.style.width="100%";tx.textContent="Welcome!";setTimeout(function(){el.classList.add("done");document.body.classList.remove("ld-lock");setTimeout(function(){el.remove()},600)},300)}
+(function k(n){var p=Math.min((n-t0)/T,1),i=Math.min(Math.floor(p*3),2);if(i!==mi){mi=i;tx.textContent=msgs[i]}f.style.width=(p*100)+"%";if(p<1)requestAnimationFrame(k);else end()})(t0);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")end()});
+})();
+</script>
+</body>
+</html>
